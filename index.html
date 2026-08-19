@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Correctly importing Roboto from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+
+  <style>
+    /* Removed the invalid @font-face block */
+
+    .attribution {
+      font-size: 0.6875rem;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+
+    :root {
+      --Red: hsl(4, 100%, 67%);
+      --Blue800: hsl(234, 29%, 20%);
+      --Blue700: hsl(235, 18%, 26%);
+      --Grey: hsl(0, 0%, 58%);
+      --White: hsl(0, 0%, 100%);
+    }
+
+    body {
+      font-size: 14px;
+      /* Added the missing comma here */
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--Blue800);
+      align-items: center;
+      justify-items: center;
+      font-weight: 400;
+      color: var(--Blue700);
+      /* min-height: 100vh; */
+    }
+
+    .card {
+      background-color: var(--White);
+      padding: 15px;
+      border-radius: 25px;
+      max-width: 50%;
+      display: flex;
+      height: 500px;
+    }
+
+    .half {
+      padding: 18px 25px 18px 20px;
+    }
+
+    .input-container {
+      display: grid;
+      margin: 30px 0 15px 0;
+      gap: 15px;
+    }
+
+    .email {
+      padding: 15px 20px 15px 20px;
+      border-radius: 5px;
+      border: 1px solid var(--Grey);
+      /* width: 90%; */
+      margin-right: 0px;
+    }
+
+    .t1 {
+      font-weight: 700;
+      font-size: 40px;
+    }
+
+    .ll {
+      align-self: center;
+      justify-items: center;
+      display: flex;
+      margin: 10px 0 10px 0;
+      gap: 10px;
+    }
+
+    .img {
+      max-height: 100%;
+    }
+
+    .btn {
+      padding: 15px 20px 15px 20px;
+      border-radius: 5px;
+      border: 0;
+      color: var(--White);
+      background-color: var(--Blue800);
+      width: 100%;
+    }
+
+    .btn:hover {
+      color: var(--White);
+      background-color: var(--Red);
+
+    }
+
+    .bold {
+      font-weight: 700;
+    }
+
+    .popup {
+      color: var(--Blue700);
+      border-radius: 20px;
+      padding: 30px;
+      background-color: var(--White);
+      max-width: 22%;
+      position: absolute;
+      display: none;
+    }
+
+    .popbtn {
+      padding: 15px 20px 15px 20px;
+      border-radius: 5px;
+      border: 0;
+      color: var(--White);
+      background-color: var(--Blue800);
+      width: 100%;
+    }
+
+    .popbtn:hover {
+      color: var(--White);
+      background-color: var(--Red);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="popup">
+    <div>
+      <img src="assets/images/icon-success.svg">
+    </div>
+    <h1 class="t1">
+      Thanks for subscribing!
+    </h1>
+    <p style="margin-bottom: 30px;">
+      A confirmation email has been sent to <b>ash@loremcompany.com</b>.
+      Please open it and click the button inside to confirm your subscription.
+    </p>
+    <button class="popbtn bold">
+      Dismiss message
+    </button>
+  </div>
+
+  <!-- Sign-up form start -->
+  <div class="card">
+    <div class="half">
+      <h1 class="t1">
+        Stay updated!
+      </h1>
+      <p style="margin-bottom: 20px;">
+        Join 60,000+ product managers receiving monthly updates on:
+      </p>
+
+      <div class="ll">
+        <img src="assets/images/icon-list.svg">
+        <span>
+          Product discovery and building what matters
+        </span>
+      </div>
+
+      <div class="ll">
+        <img src="assets/images/icon-list.svg">
+        <span>
+          Measuring to ensure updates are a success
+        </span>
+      </div>
+
+      <div class="ll">
+        <img src="assets/images/icon-list.svg">
+        <span>
+          And much more!
+        </span>
+      </div>
+
+
+      <form id="subscribe-form">
+        <div class="input-container">
+          <label for="email-input" class="bold">Email address</label>
+          <input type="email" id="email-input" name="email" class="email" placeholder="email@company.com" required>
+        </div>
+        <button type="submit" class="btn bold">
+          Subscribe to monthly newsletter
+        </button>
+      </form>
+    </div>
+    <div>
+      <img src="assets/images/illustration-sign-up-desktop.svg" class="img" />
+    </div>
+
+  </div>
+
+  <!-- <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer> -->
+</body>
+
+<script>
+  const form = document.querySelector("#subscribe-form");
+  const card = document.querySelector(".card");
+  const popup = document.querySelector(".popup");
+  const dismissBtn = document.querySelector(".popbtn");
+  const submittedEmailText = document.querySelector(".popup p b");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    submittedEmailText.textContent = data.email;
+
+    card.style.display = "none";
+    popup.style.display = "block";
+  }
+  form.addEventListener('submit', handleSubmit)
+
+  function closePopup() {
+
+    popup.style.display = "none";
+    card.style.display = "flex";
+  }
+  dismissBtn.addEventListener("click", closePopup);
+</script>
+
+</html>
